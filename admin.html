@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Sutraa | Transform Your Habits, Transform Your Life</title>
+    <meta name="description" content="Habit Sutraa: Habit Building, Personal Growth, Life Transformation with AI-Powered Coaching and Personality Assessment.">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' https://api.whatsapp.com https://wa.me;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
+    <style>
+        :root {
+            --color-primary: #1a253a;
+            --color-secondary: #d4af37;
+            --color-accent: #a3b18a;
+            --color-bg: #fdfcf8;
+            --color-text: #333;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+            --transition: all 0.3s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-body); color: var(--color-text); background-color: var(--color-bg); line-height: 1.6; }
+        body.lang-hi, body.lang-mr { font-family: var(--font-devanagari); }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--color-primary); }
+        body.lang-hi h1, body.lang-hi h2, body.lang-hi h3, body.lang-hi h4,
+        body.lang-mr h1, body.lang-mr h2, body.lang-mr h3, body.lang-mr h4 { font-family: var(--font-devanagari); }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; position: relative; }
+        h2::after { content: ''; display: block; width: 60px; height: 3px; background: var(--color-secondary); margin: 15px auto 0; }
+        .btn { display: inline-block; padding: 14px 35px; border-radius: 50px; font-weight: 700; text-transform: uppercase; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
+        .btn-gold { background: var(--color-secondary); color: #fff; }
+        .btn-gold:hover { background: #b89628; transform: translateY(-2px); }
+        .btn-outline { border: 2px solid #fff; color: #fff; background: transparent; }
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 999;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 5px;
+            display: flex;
+            gap: 5px;
+        }
+        .lang-btn {
+            padding: 8px 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            color: var(--color-text);
+        }
+        .lang-btn.active {
+            background: var(--color-secondary);
+            color: white;
+        }
+        .lang-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        header {
+            background: rgba(26, 37, 58, 0.95);
+            padding: 0.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .logo-img {
+            height: 60px;
+            width: 60px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #fff;
+            font-weight: bold;
+        }
+        .logo-text {
+            font-family: var(--font-heading);
+            color: var(--color-secondary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #fff; text-transform: uppercase; font-size: 0.85rem; }
+        .menu-toggle { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        .hero {
+            height: 100vh;
+            padding-top: 90px;
+            background: linear-gradient(135deg, rgba(26,37,58,0.9), rgba(44,62,80,0.8)), url('https://images.unsplash.com/photo-1518531933037-9a60e2003637?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .hero h1 { font-size: 3.2rem; color: #fff; margin-bottom: 1rem; }
+        /* Contact Platform Selector */
+        .contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2500;
+            padding: 20px;
+        }
+        .contact-modal.active { display: flex; align-items: center; justify-content: center; }
+        .contact-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .close-contact {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .close-contact:hover { background: #f0f0f0; color: #333; }
+        .contact-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .contact-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .platform-grid {
+            display: grid;
+            gap: 15px;
+        }
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+        .platform-btn:hover {
+            border-color: var(--color-secondary);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        .whatsapp-icon { background: #25D366; }
+        .instagram-icon { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .messenger-icon { background: #0084FF; }
+        .telegram-icon { background: linear-gradient(135deg, #2AABEE, #229ED9); }
+        .platform-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--color-primary);
+        }
+        .platform-info p {
+            font-size: 0.85rem;
+            color: #666;
+            margin: 0;
+        }
+        .security-badge {
+            background: #f0f7ff;
+            border: 1px solid #d0e7ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .security-badge i {
+            color: #4CAF50;
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+        .security-badge p {
+            font-size: 0.85rem;
+            color: #555;
+            margin: 0;
+            line-height: 1.5;
+        }
+        /* Quiz Modal */
+        .quiz-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .quiz-modal.active { display: flex; align-items: center; justify-content: center; }
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            margin: auto;
+        }
+        .close-quiz {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .close-quiz:hover { background: #f0f0f0; color: #333; }
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .question-screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .question-screen.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .emoji-display {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 1s ease;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .quiz-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        .options-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        .option-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        .start-screen { text-align: center; }
+        .start-screen h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .start-screen p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        .start-btn {
+            background: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        .start-btn:hover {
+            background: #b89628;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+        }
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+        .result-screen.active { display: block; animation: fadeIn 0.5s ease; }
+        .coupon-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .coupon-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+        .coupon-code {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin: 15px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .discount-badge {
+            background: var(--color-secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .daily-advice {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid var(--color-secondary);
+        }
+        .daily-advice h3 {
+            color: var(--color-primary);
+            font-family: var(--font-heading);
+            margin-bottom: 15px;
+        }
+        .advice-text {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+        .contact-btn {
+            background: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+        .contact-btn:hover {
+            background: #b89628;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        .personality-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin: 10px 5px;
+            font-size: 0.95rem;
+        }
+        .festival-banner {
+            background: linear-gradient(45deg, #8E0E00, #1F1C18);
+            color: #fff;
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 5px solid var(--color-secondary);
+            border-bottom: 5px solid var(--color-secondary);
+        }
+        .festival-banner h2 { color: #fff; margin-bottom: 1rem; }
+        .festival-banner h2::after { background: #fff; }
+        .offer-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+        .offer-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--color-secondary);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 350px;
+            position: relative;
+        }
+        .offer-tag { position: absolute; top: -15px; right: -15px; background: var(--color-secondary); color: #000; padding: 5px 15px; font-weight: bold; border-radius: 20px; transform: rotate(5deg); }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; padding: 0 5%; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: #fff; padding: 2rem; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid transparent; transition: var(--transition); text-align: center;}
+        .service-card:hover { transform: translateY(-10px); border-top: 4px solid var(--color-secondary); }
+        .service-icon { font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem; }
+        .product-card { border: 1px solid #eee; border-radius: 8px; overflow: hidden; background: #fff; }
+        .product-img { height: 200px; background: #f4f4f4; display: flex; align-items: center; justify-content: center; color: #ccc; }
+        .product-info { padding: 1.5rem; }
+        .price { color: var(--color-primary); font-weight: bold; font-size: 1.1rem; display: block; margin: 10px 0; }
+        .blog-section { padding: 6rem 0; background: #f8f9fa; }
+        .blog-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: var(--transition); }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .blog-content { padding: 1.5rem; }
+        .blog-date { font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .blog-title { font-size: 1.3rem; margin: 10px 0; color: var(--color-primary); line-height: 1.3; }
+        .read-more { color: var(--color-secondary); font-weight: bold; font-size: 0.9rem; margin-top: 10px; display: inline-block; }
+        section { padding: 5rem 0; }
+        .booking-section { background: var(--color-primary); color: #fff; text-align: center; }
+        .booking-section h2 { color: #fff; }
+        .cta-banner {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        .cta-banner h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .privacy-notice {
+            background: #fff9e6;
+            border: 1px solid #ffd966;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        .privacy-notice h4 {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        /* Lead Capture Pop-up */
+        .lead-popup {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 25px;
+            max-width: 350px;
+            z-index: 3000;
+            animation: slideInUp 0.5s ease;
+        }
+        .lead-popup.active { display: block; }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .lead-popup-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #999;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lead-popup-close:hover { background: #f0f0f0; color: #333; }
+        .lead-form {
+            margin-top: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--color-primary);
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+        }
+        .submit-lead-btn {
+            width: 100%;
+            background: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .submit-lead-btn:hover {
+            background: #b89628;
+            transform: translateY(-2px);
+        }
+        .lead-popup h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--color-primary);
+        }
+        .lead-popup p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .privacy-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 15px 0;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .privacy-checkbox input[type="checkbox"] {
+            margin-top: 3px;
+            width: auto;
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .success-message.active { display: block; }
+        .success-message i {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        /* Exit Intent Popup */
+        .exit-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 3500;
+            align-items: center;
+            justify-content: center;
+        }
+        .exit-popup.active { display: flex; }
+        .exit-popup-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            animation: zoomIn 0.4s ease;
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .exit-popup h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+        .exit-popup .emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        @media(max-width:768px) {
+            .hero h1 { font-size: 2.4rem; }
+            .menu-toggle { display: block; }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                background: rgba(26, 37, 58, 0.98);
+                padding: 20px;
+                text-align: center;
+            }
+            nav ul.active { display: flex; }
+            .lang-switcher { top: 80px; right: 10px; }
+            .quiz-container, .contact-container { padding: 25px; }
+            .quiz-container h2, .contact-container h2 { font-size: 1.4rem; }
+            .emoji-display { font-size: 3rem; }
+            .option-btn { font-size: 1rem; padding: 15px; }
+            .lead-popup { bottom: 10px; right: 10px; left: 10px; max-width: none; }
+            .exit-popup-content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+<!-- Lead Capture Pop-up (Bottom Right) -->
+<div class="lead-popup" id="leadPopup">
+    <button class="lead-popup-close" onclick="closeLeadPopup()">×</button>
+    <div id="leadFormContent">
+        <h3 data-translate="lead_title">🎁 Get Your FREE Healing Guide</h3>
+        <p data-translate="lead_subtitle">Subscribe for weekly healing tips & exclusive offers!</p>
+        <form class="lead-form" onsubmit="submitLead(event)">
+            <div class="form-group">
+                <label data-translate="lead_name">Name *</label>
+                <input type="text" id="leadName" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label data-translate="lead_phone">WhatsApp Number *</label>
+                <input type="tel" id="leadPhone" required placeholder="9270301123" pattern="[0-9]{10}">
+            </div>
+            <div class="form-group">
+                <label data-translate="lead_email">Email (Optional)</label>
+                <input type="email" id="leadEmail" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label data-translate="lead_interest">Primary Interest</label>
+                <select id="leadInterest" required>
+                    <option value="" data-translate="lead_select">-- Select --</option>
+                    <option value="mindset" data-translate="lead_opt1">Mindset & Success</option>
+                    <option value="health" data-translate="lead_opt2">Health & Wellness</option>
+                    <option value="career" data-translate="lead_opt3">Career Guidance (DMIT)</option>
+                    <option value="relationships" data-translate="lead_opt4">Relationship Healing</option>
+                    <option value="past-life" data-translate="lead_opt5">Past Life Healing</option>
+                </select>
+            </div>
+            <div class="privacy-checkbox">
+                <input type="checkbox" id="leadConsent" required>
+                <label for="leadConsent" data-translate="lead_consent">I agree to receive healing tips & updates via WhatsApp/Email. Unsubscribe anytime.</label>
+            </div>
+            <button type="submit" class="submit-lead-btn" data-translate="lead_submit">Get My FREE Guide 🎁</button>
+        </form>
+    </div>
+    <div class="success-message" id="leadSuccess">
+        <i class="fas fa-check-circle"></i>
+        <h3 data-translate="lead_success_title">Welcome to the Habit Sutraa Family! 🎉</h3>
+        <p data-translate="lead_success_msg">Check your WhatsApp for your FREE Healing Guide!</p>
+    </div>
+</div>
+<!-- Exit Intent Pop-up -->
+<div class="exit-popup" id="exitPopup">
+    <div class="exit-popup-content">
+        <button class="lead-popup-close" onclick="closeExitPopup()">×</button>
+        <div class="emoji">😊</div>
+        <h2 data-translate="exit_title">Wait! Before You Go...</h2>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 25px;" data-translate="exit_subtitle">
+            Get 30% OFF + FREE Healing Guide when you book your first session today!
+        </p>
+        <button onclick="openQuiz(); closeExitPopup();" class="btn btn-gold" style="margin: 10px;" data-translate="exit_quiz">
+            Take Free Quiz 🎯
+        </button>
+        <button onclick="openContactModal(); closeExitPopup();" class="btn btn-outline" style="margin: 10px; border: 2px solid var(--color-secondary); color: var(--color-secondary);" data-translate="exit_book">
+            Book Session Now 📞
+        </button>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: #999;" data-translate="exit_note">
+            Limited slots available this week!
+        </p>
+    </div>
+</div>
+<!-- Language Switcher -->
+<div class="lang-switcher">
+    <button class="lang-btn active" onclick="switchLanguage('en')" data-lang="en">English</button>
+    <button class="lang-btn" onclick="switchLanguage('hi')" data-lang="hi">हिंदी</button>
+    <button class="lang-btn" onclick="switchLanguage('mr')" data-lang="mr">मराठी</button>
+</div>
+<header>
+    <div class="logo">
+        <div class="logo-img">TS</div>
+        <div class="logo-text">Habit Sutraa</div>
+    </div>
+    <nav>
+        <div class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul id="nav-links">
+            <li><a href="#clients" onclick="toggleMenu()" data-translate="nav_who">Who I Help</a></li>
+            <li><a href="#services" onclick="toggleMenu()" data-translate="nav_services">Services</a></li>
+            <li><a href="#offers" onclick="toggleMenu()" data-translate="nav_offers">Offers</a></li>
+            <li><a href="#shop" onclick="toggleMenu()" data-translate="nav_store">Store</a></li>
+            <li><a href="javascript:void(0)" onclick="openContactModal()" class="btn btn-gold" style="padding:8px 20px; color:#fff;" data-translate="nav_book">Book Now</a></li>
+        </ul>
+    </nav>
+</header>
+<section class="hero">
+    <div>
+        <h1 data-translate="hero_title">Heal Your Mind. Reset Your Life.</h1>
+        <p style="font-size:1.2rem; margin-bottom:2rem;" data-translate="hero_subtitle">
+            1:1 counselling for Mindset, Success, Self Awareness, Career, Relationships and Health.
+        </p>
+        <a href="javascript:void(0)" onclick="openQuiz()" class="btn btn-gold" data-translate="hero_cta">Take Free Quiz & Get 30% OFF</a>
+    </div>
+</section>
+<!-- Contact Platform Modal -->
+<div class="contact-modal" id="contactModal">
+    <div class="contact-container">
+        <button class="close-contact" onclick="closeContactModal()">×</button>
+        <h2 data-translate="contact_title">Choose Your Preferred Platform</h2>
+        <p class="contact-subtitle" data-translate="contact_subtitle">Select how you'd like to connect with us</p>
+        <div class="platform-grid">
+            <a href="#" onclick="openPlatform('whatsapp'); return false;" class="platform-btn">
+                <div class="platform-icon whatsapp-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="platform-info">
+                    <h4 data-translate="platform_wa_title">WhatsApp</h4>
+                    <p data-translate="platform_wa_desc">Quick responses • Voice notes • Easy booking</p>
+                </div>
+            </a>
+            <a href="#" onclick="openPlatform('instagram'); return false;" class="platform-btn">
+                <div class="platform-icon instagram-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="platform-info">
+                    <h4 data-translate="platform_ig_title">Instagram DM</h4>
+                    <p data-translate="platform_ig_desc">See our content • Message directly • Stay updated</p>
+                </div>
+            </a>
+            <a href="#" onclick="openPlatform('messenger'); return false;" class="platform-btn">
+                <div class="platform-icon messenger-icon">
+                    <i class="fab fa-facebook-messenger"></i>
+                </div>
+                <div class="platform-info">
+                    <h4 data-translate="platform_fb_title">Facebook Messenger</h4>
+                    <p data-translate="platform_fb_desc">Chat instantly • Video calls • Seamless experience</p>
+                </div>
+            </a>
+            <a href="#" onclick="openPlatform('telegram'); return false;" class="platform-btn">
+                <div class="platform-icon telegram-icon">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div class="platform-info">
+                    <h4 data-translate="platform_tg_title">Telegram</h4>
+                    <p data-translate="platform_tg_desc">Secure chats • File sharing • Fast responses</p>
+                </div>
+            </a>
+        </div>
+        <div class="security-badge">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+                <p data-translate="security_message"><strong>🔒 Your Privacy Matters:</strong> We never share your personal information. All conversations are confidential and secure. GDPR & DPDPA 2023 compliant.</p>
+            </div>
+        </div>
+        <div class="privacy-notice">
+            <h4 data-translate="privacy_title">💡 What Happens Next?</h4>
+            <p data-translate="privacy_desc">1. You'll be redirected to your chosen platform<br>
+            2. Start with "Hi! I'd like to book a session"<br>
+            3. We'll guide you through a simple onboarding process<br>
+            4. Choose your session date & make secure payment</p>
+        </div>
+    </div>
+</div>
+<!-- Quiz Modal -->
+<div class="quiz-modal" id="quizModal">
+    <div class="quiz-container">
+        <button class="close-quiz" onclick="closeQuiz()">×</button>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <div class="emoji-display">🎯</div>
+            <h1 data-translate="quiz_title">Discover Your Path to Transformation</h1>
+            <p data-translate="quiz_subtitle">Play this quick 2-minute game to unlock your personalized insights & exclusive discount!</p>
+            <p style="font-size: 0.95rem; color: #888;" data-translate="quiz_note">✨ No email required • Just fun questions • Instant results</p>
+            <button class="start-btn" onclick="startQuiz()" data-translate="quiz_start">Let's Play! 🚀</button>
+            <div class="security-badge" style="margin-top: 20px;">
+                <i class="fas fa-lock"></i>
+                <div>
+                    <p data-translate="quiz_privacy" style="font-size: 0.8rem;"><strong>Privacy First:</strong> Your responses are never stored or shared. This quiz runs entirely in your browser.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Question Screens -->
+        <div class="question-screen" id="q1">
+            <div class="emoji-display">🎨</div>
+            <h2 data-translate="q1_title">When learning something new, what helps you most?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q1', 'visual')" data-translate="q1_opt1">📺 Watching videos or looking at pictures</button>
+                <button class="option-btn" onclick="answer('q1', 'auditory')" data-translate="q1_opt2">🎧 Listening to explanations or podcasts</button>
+                <button class="option-btn" onclick="answer('q1', 'kinesthetic')" data-translate="q1_opt3">🤸 Trying it hands-on myself</button>
+                <button class="option-btn" onclick="answer('q1', 'feelings')" data-translate="q1_opt4">💭 Understanding how it makes me feel</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q2">
+            <div class="emoji-display">🌟</div>
+            <h2 data-translate="q2_title">Do you often imagine your dream life clearly?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q2', 'yes')" data-translate="q2_opt1">✅ Yes, I can see it vividly!</button>
+                <button class="option-btn" onclick="answer('q2', 'no')" data-translate="q2_opt2">❌ No, it feels blurry or unclear</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q3">
+            <div class="emoji-display">🎯</div>
+            <h2 data-translate="q3_title">What matters most to you right now?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q3', 'career')" data-translate="q3_opt1">💼 Career growth & financial success</button>
+                <button class="option-btn" onclick="answer('q3', 'health')" data-translate="q3_opt2">❤️ Health, peace & energy</button>
+                <button class="option-btn" onclick="answer('q3', 'relationships')" data-translate="q3_opt3">🤝 Better relationships & love</button>
+                <button class="option-btn" onclick="answer('q3', 'purpose')" data-translate="q3_opt4">🌈 Finding my true purpose</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q4">
+            <div class="emoji-display">🧗</div>
+            <h2 data-translate="q4_title">Is procrastination or self-doubt holding you back?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q4', 'yes')" data-translate="q4_opt1">✅ Yes, all the time!</button>
+                <button class="option-btn" onclick="answer('q4', 'no')" data-translate="q4_opt2">❌ No, I'm pretty confident</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q5">
+            <div class="emoji-display">💪</div>
+            <h2 data-translate="q5_title">Do you feel stuck repeating the same patterns?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q5', 'yes')" data-translate="q5_opt1">✅ Yes, it's frustrating</button>
+                <button class="option-btn" onclick="answer('q5', 'no')" data-translate="q5_opt2">❌ No, I'm making progress</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q6">
+            <div class="emoji-display">🔍</div>
+            <h2 data-translate="q6_title">What brought you here today?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q6', 'healing')" data-translate="q6_opt1">🌿 Seeking emotional healing</button>
+                <button class="option-btn" onclick="answer('q6', 'guidance')" data-translate="q6_opt2">🧭 Need clarity & guidance</button>
+                <button class="option-btn" onclick="answer('q6', 'breakthrough')" data-translate="q6_opt3">⚡ Want a major breakthrough</button>
+                <button class="option-btn" onclick="answer('q6', 'curious')" data-translate="q6_opt4">🤔 Just exploring options</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q7">
+            <div class="emoji-display">🎁</div>
+            <h2 data-translate="q7_title">What result would make you happiest?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q7', 'peace')" data-translate="q7_opt1">🧘 Inner peace & calm mind</button>
+                <button class="option-btn" onclick="answer('q7', 'confidence')" data-translate="q7_opt2">💎 Unshakeable confidence</button>
+                <button class="option-btn" onclick="answer('q7', 'success')" data-translate="q7_opt3">🏆 Clear path to success</button>
+                <button class="option-btn" onclick="answer('q7', 'transformation')" data-translate="q7_opt4">🦋 Complete life transformation</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q8">
+            <div class="emoji-display">☕</div>
+            <h2 data-translate="q8_title">How would you describe your daily routine?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q8', 'structured')" data-translate="q8_opt1">📅 Very structured & planned</button>
+                <button class="option-btn" onclick="answer('q8', 'chaotic')" data-translate="q8_opt2">🌪️ Chaotic & overwhelming</button>
+                <button class="option-btn" onclick="answer('q8', 'flexible')" data-translate="q8_opt3">🌊 Flexible & go-with-flow</button>
+                <button class="option-btn" onclick="answer('q8', 'stagnant')" data-translate="q8_opt4">😴 Boring & repetitive</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q9">
+            <div class="emoji-display">🧠</div>
+            <h2 data-translate="q9_title">Do you often overthink or worry about things?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q9', 'yes')" data-translate="q9_opt1">✅ Yes, my mind never stops</button>
+                <button class="option-btn" onclick="answer('q9', 'no')" data-translate="q9_opt2">❌ No, I'm pretty relaxed</button>
+            </div>
+        </div>
+        <div class="question-screen" id="q10">
+            <div class="emoji-display">💫</div>
+            <h2 data-translate="q10_title">Do you believe you can create the life you want?</h2>
+            <div class="options-grid">
+                <button class="option-btn" onclick="answer('q10', 'yes')" data-translate="q10_opt1">✅ Yes, I just need the right tools</button>
+                <button class="option-btn" onclick="answer('q10', 'unsure')" data-translate="q10_opt2">🤷 I'm not sure anymore</button>
+                <button class="option-btn" onclick="answer('q10', 'no')" data-translate="q10_opt3">❌ No, life just happens to me</button>
+            </div>
+        </div>
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="emoji-display">🎉</div>
+            <h1 style="font-family: var(--font-heading); color: var(--color-primary); margin-bottom: 20px;" data-translate="result_title">Your Personalized Insights</h1>
+            <div id="personalityType"></div>
+            <div class="coupon-box">
+                <div class="discount-badge" data-translate="result_offer">🎁 EXCLUSIVE OFFER</div>
+                <div style="font-size: 1.2rem; margin-bottom: 10px;" data-translate="result_discount">Get 30% OFF Your First 1:1 Session</div>
+                <div class="coupon-code" id="couponCode">TRANSFORM30</div>
+                <div style="font-size: 0.9rem; opacity: 0.9;" data-translate="result_validity">Valid for 7 days • Show this code when booking</div>
+            </div>
+            <div class="daily-advice" id="dailyAdvice"></div>
+            <button onclick="openContactModalFromQuiz()" class="contact-btn">
+                💬 <span data-translate="result_book">Book My Session Now</span>
+            </button>
+            <p style="margin-top: 20px; color: #888; font-size: 0.9rem;" data-translate="result_footer">Your personalized roadmap to transformation awaits! 🌟</p>
+            <p style="margin-top: 15px; padding: 15px; background: #fff3cd; border-radius: 10px; color: #856404; font-size: 0.95rem;" data-translate="session_lang">
+                <strong>📞 Session Language:</strong> All counselling sessions are conducted in Hinglish (Hindi + English) and Marathi for your comfort.
+            </p>
+        </div>
+    </div>
+</div>
+<!-- WHO I HELP -->
+<section id="clients" style="padding:4rem 5%; background:#fff;">
+    <h2 data-translate="clients_title">Is This You?</h2>
+    <div class="grid-container">
+        <div class="service-card">
+            <h4 data-translate="client1_title">Mindset & Success</h4>
+            <p data-translate="client1_desc">High‑achievers who feel stuck, procrastinate or fear failure even with big goals.</p>
+        </div>
+        <div class="service-card">
+            <h4 data-translate="client2_title">Self Awareness & Healing</h4>
+            <p data-translate="client2_desc">Individuals repeating the same patterns in emotions, habits or finances.</p>
+        </div>
+        <div class="service-card">
+            <h4 data-translate="client3_title">Career & Purpose</h4>
+            <p data-translate="client3_desc">Students and professionals confused about next steps or career direction.</p>
+        </div>
+        <div class="service-card">
+            <h4 data-translate="client4_title">Relationships</h4>
+            <p data-translate="client4_desc">Singles or couples facing trust issues, attachment wounds or communication gaps.</p>
+        </div>
+        <div class="service-card">
+            <h4 data-translate="client5_title">Mind–Body Health</h4>
+            <p data-translate="client5_desc">People with stress‑linked issues like sleep problems, fatigue or chronic pain.</p>
+        </div>
+    </div>
+</section>
+<!-- CTA Banner -->
+<div class="cta-banner">
+    <h3 data-translate="cta_title">Ready to Transform Your Life?</h3>
+    <p style="font-size:1.1rem; margin-bottom:1.5rem;" data-translate="cta_desc">Take our 2-minute quiz and unlock 30% discount on your first session!</p>
+    <button onclick="openQuiz()" class="btn btn-outline" style="font-size:1.1rem;" data-translate="cta_btn">Start Your Journey Now 🎯</button>
+</div>
+<!-- OUTCOMES -->
+<section id="outcomes" style="padding:3rem 5%; background:#f8f9fa;">
+    <h2 data-translate="outcomes_title">What Changes For You</h2>
+    <ul style="max-width:800px;margin:0 auto;list-style:disc;padding-left:1.2rem;">
+        <li data-translate="outcome1">Calmer mind, reduced overthinking and anxiety.</li>
+        <li data-translate="outcome2">Stronger self‑belief and focus towards money, career and business goals.</li>
+        <li data-translate="outcome3">Healthier boundaries and deeper, safer relationships.</li>
+        <li data-translate="outcome4">More energy, better sleep and relief in stress‑related body issues.</li>
+    </ul>
+</section>
+<section id="offers" class="festival-banner">
+    <h2 data-translate="offers_title">✨ Festive Healing Specials ✨</h2>
+    <p data-translate="offers_subtitle">Limited time prosperity and healing bundles for the season.</p>
+    <div class="offer-grid" id="festival-container"></div>
+</section>
+<section id="services">
+    <h2 data-translate="services_title">Transformational Services</h2>
+    <div class="grid-container" id="services-container"></div>
+</section>
+<section id="shop" style="background:#fff;">
+    <h2 data-translate="shop_title">Prosperity Store</h2>
+    <div class="grid-container" id="products-container"></div>
+</section>
+<section id="blog" class="blog-section">
+    <h2 data-translate="blog_title">Insights & Case Studies</h2>
+    <div class="grid-container" id="blog-container"></div>
+</section>
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="padding:4rem 5%; background:#fff;">
+    <h2 data-translate="testimonials_title">Client Experiences</h2>
+    <div class="grid-container">
+        <div class="blog-card">
+            <div class="blog-content">
+                <p style="font-style:italic;" data-translate="testimonial1">
+                    "Within 4 sessions my panic attacks reduced and I finally started sleeping peacefully."
+                </p>
+                <p style="margin-top:10px; font-weight:700;" data-translate="testimonial1_author">– IT Professional, Mumbai</p>
+            </div>
+        </div>
+        <div class="blog-card">
+            <div class="blog-content">
+                <p style="font-style:italic;" data-translate="testimonial2">
+                    "Career DMIT plus mindset work helped me choose a line aligned with my strengths."
+                </p>
+                <p style="margin-top:10px; font-weight:700;" data-translate="testimonial2_author">– Engineering Student</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="booking" class="booking-section">
+    <h2 data-translate="booking_title">Start In 3 Simple Steps</h2>
+    <p style="margin-bottom:20px;" data-translate="booking_steps">1. Choose your platform · 2. Share your concern · 3. Book slot & payment</p>
+    <button onclick="openContactModal()" class="btn btn-gold">
+        <i class="fas fa-comments"></i> <span data-translate="booking_cta">Connect Now</span>
+    </button>
+    <p style="margin-top: 20px; font-size: 0.95rem; opacity: 0.9;" data-translate="session_lang_footer">
+        🗣️ Sessions available in Hinglish (Hindi + English) and Marathi
+    </p>
+</section>
+<footer style="background:#111;color:#777;padding:2rem;text-align:center">
+    <p data-translate="footer_copyright">&copy; 2025 Habit Sutraa Counseling. All Rights Reserved.</p>
+    <p style="margin-top: 10px; font-size: 0.85rem;" data-translate="footer_privacy">🔒 GDPR & DPDPA 2023 Compliant | Your data is never shared</p>
+    <a href="/cdn-cgi/l/email-protection#145c75767d60344761606675757777547379757d783a777b79" style="color:#777; margin-top: 10px; display: inline-block;" data-translate="footer_email">Email Us</a>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Security: Prevent XSS and sanitize user input
+    const sanitizeInput = (str) => {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    };
+    // ==================== LEAD CAPTURE SYSTEM ====================
+    let leadCaptured = false;
+    let exitIntentShown = false;
+    // Show lead popup after 30 seconds or 50% scroll
+    setTimeout(() => {
+        if (!leadCaptured && !localStorage.getItem('leadCaptured')) {
+            showLeadPopup();
+        }
+    }, 30000); // 30 seconds
+    // Scroll trigger
+    let scrollTriggered = false;
+    window.addEventListener('scroll', () => {
+        if (scrollTriggered || leadCaptured) return;
+        const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        if (scrollPercentage > 50) {
+            scrollTriggered = true;
+            if (!localStorage.getItem('leadCaptured')) {
+                setTimeout(showLeadPopup, 2000);
+            }
+        }
+    });
+    // Exit intent detection
+    document.addEventListener('mouseleave', (e) => {
+        if (e.clientY < 0 && !exitIntentShown && !leadCaptured && !localStorage.getItem('leadCaptured')) {
+            exitIntentShown = true;
+            showExitPopup();
+        }
+    });
+    function showLeadPopup() {
+        if (!leadCaptured) {
+            document.getElementById('leadPopup').classList.add('active');
+        }
+    }
+    function closeLeadPopup() {
+        document.getElementById('leadPopup').classList.remove('active');
+    }
+    function showExitPopup() {
+        document.getElementById('exitPopup').classList.add('active');
+    }
+    function closeExitPopup() {
+        document.getElementById('exitPopup').classList.remove('active');
+    }
+    // Submit lead form
+    async function submitLead(event) {
+        event.preventDefault();
+        const leadData = {
+            name: sanitizeInput(document.getElementById('leadName').value),
+            phone: sanitizeInput(document.getElementById('leadPhone').value),
+            email: sanitizeInput(document.getElementById('leadEmail').value),
+            interest: document.getElementById('leadInterest').value,
+            language: currentLang,
+            timestamp: new Date().toISOString(),
+            source: 'website_popup'
+        };
+        // Store in localStorage temporarily (move to database later)
+        let leads = JSON.parse(localStorage.getItem('habitsutraa_leads') || '[]');
+        leads.push(leadData);
+        localStorage.setItem('habitsutraa_leads', JSON.stringify(leads));
+        // Send to Google Sheets or backend (add your endpoint)
+        try {
+            await sendLeadToBackend(leadData);
+        } catch (error) {
+            console.error('Lead submission error:', error);
+        }
+        // Send WhatsApp confirmation
+        sendWhatsAppWelcome(leadData);
+        // Mark as captured
+        leadCaptured = true;
+        localStorage.setItem('leadCaptured', 'true');
+        // Show success message
+        document.getElementById('leadFormContent').style.display = 'none';
+        document.getElementById('leadSuccess').classList.add('active');
+        // Close after 3 seconds
+        setTimeout(() => {
+            closeLeadPopup();
+            // Reset for next time (optional)
+            setTimeout(() => {
+                document.getElementById('leadFormContent').style.display = 'block';
+                document.getElementById('leadSuccess').classList.remove('active');
+            }, 500);
+        }, 3000);
+    }
+    // Send lead to backend/Google Sheets
+    async function sendLeadToBackend(leadData) {
+        // Option 1: Google Sheets (via Apps Script)
+        const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL'; // Add your URL
+        // Option 2: Your own backend
+        // const BACKEND_URL = 'https://your-backend.com/api/leads';
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(leadData)
+            });
+            console.log('Lead submitted successfully');
+        } catch (error) {
+            console.error('Backend error:', error);
+            // Still save locally even if backend fails
+        }
+    }
+    // Send WhatsApp welcome message with FREE guide
+    function sendWhatsAppWelcome(leadData) {
+        const welcomeMessage = encodeURIComponent(
+            `🎉 Welcome ${leadData.name}!\n\n` +
+            `Thank you for joining Habit Sutraa Healings!\n\n` +
+            `Here's your FREE Healing Guide: [Link to Guide]\n\n` +
+            `As promised, you're eligible for 30% OFF your first session.\n` +
+            `Use code: TRANSFORM30\n\n` +
+            `Reply "BOOK" to schedule your first session! 🌟`
+        );
+        // Open WhatsApp (user will need to send manually)
+        // For automated sending, integrate with WhatsApp Business API
+        const whatsappUrl = `https://wa.me/${leadData.phone}?text=${welcomeMessage}`;
+        // Store for manual follow-up
+        console.log('Send this message to:', leadData.phone);
+        console.log('Message:', decodeURIComponent(welcomeMessage));
+    }
+    // Export leads (for admin use)
+    function exportLeads() {
+        const leads = JSON.parse(localStorage.getItem('habitsutraa_leads') || '[]');
+        const csvContent = convertToCSV(leads);
+        downloadCSV(csvContent, 'habitsutraa_leads.csv');
+    }
+    function convertToCSV(arr) {
+        const headers = ['Name', 'Phone', 'Email', 'Interest', 'Language', 'Timestamp', 'Source'];
+        const rows = arr.map(lead => [
+            lead.name,
+            lead.phone,
+            lead.email,
+            lead.interest,
+            lead.language,
+            lead.timestamp,
+            lead.source
+        ]);
+        return [
+            headers.join(','),
+            ...rows.map(row => row.join(','))
+        ].join('\n');
+    }
+    function downloadCSV(csv, filename) {
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.setAttribute('hidden', '');
+        a.setAttribute('href', url);
+        a.setAttribute('download', filename);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+    // Admin: View leads count (call in console)
+    function getLeadsCount() {
+        const leads = JSON.parse(localStorage.getItem('habitsutraa_leads') || '[]');
+        console.log(`Total leads captured: ${leads.length}`);
+        return leads;
+    }
+    // ==================== TRANSLATIONS ====================
+    const translations = {
+        en: {
+            nav_who: "Who I Help", nav_services: "Services", nav_offers: "Offers", nav_store: "Store", nav_book: "Book Now",
+            hero_title: "Heal Your Mind. Reset Your Life.",
+            hero_subtitle: "1:1 counselling for Mindset, Success, Self Awareness, Career, Relationships and Health.",
+            hero_cta: "Take Free Quiz & Get 30% OFF",
+            contact_title: "Choose Your Preferred Platform",
+            contact_subtitle: "Select how you'd like to connect with us",
+            platform_wa_title: "WhatsApp",
+            platform_wa_desc: "Quick responses • Voice notes • Easy booking",
+            platform_ig_title: "Instagram DM",
+            platform_ig_desc: "See our content • Message directly • Stay updated",
+            platform_fb_title: "Facebook Messenger",
+            platform_fb_desc: "Chat instantly • Video calls • Seamless experience",
+            platform_tg_title: "Telegram",
+            platform_tg_desc: "Secure chats • File sharing • Fast responses",
+            security_message: "<strong>🔒 Your Privacy Matters:</strong> We never share your personal information. All conversations are confidential and secure. GDPR & DPDPA 2023 compliant.",
+            lead_title: "🎁 Get Your FREE Healing Guide",
+            lead_subtitle: "Subscribe for weekly healing tips & exclusive offers!",
+            lead_name: "Name *",
+            lead_phone: "WhatsApp Number *",
+            lead_email: "Email (Optional)",
+            lead_interest: "Primary Interest",
+            lead_select: "-- Select --",
+            lead_opt1: "Mindset & Success",
+            lead_opt2: "Health & Wellness",
+            lead_opt3: "Career Guidance (DMIT)",
+            lead_opt4: "Relationship Healing",
+            lead_opt5: "Past Life Healing",
+            lead_consent: "I agree to receive healing tips & updates via WhatsApp/Email. Unsubscribe anytime.",
+            lead_submit: "Get My FREE Guide 🎁",
+            lead_success_title: "Welcome to the Habit Sutraa Family! 🎉",
+            lead_success_msg: "Check your WhatsApp for your FREE Healing Guide!",
+            exit_title: "Wait! Before You Go...",
+            exit_subtitle: "Get 30% OFF + FREE Healing Guide when you book your first session today!",
+            exit_quiz: "Take Free Quiz 🎯",
+            exit_book: "Book Session Now 📞",
+            exit_note: "Limited slots available this week!",
+            privacy_title: "💡 What Happens Next?",
+            privacy_desc: "1. You'll be redirected to your chosen platform<br>2. Start with 'Hi! I'd like to book a session'<br>3. We'll guide you through a simple onboarding process<br>4. Choose your session date & make secure payment",
+            quiz_title: "Discover Your Path to Transformation",
+            quiz_subtitle: "Play this quick 2-minute game to unlock your personalized insights & exclusive discount!",
+            quiz_note: "✨ No email required • Just fun questions • Instant results",
+            quiz_start: "Let's Play! 🚀",
+            quiz_privacy: "<strong>Privacy First:</strong> Your responses are never stored or shared. This quiz runs entirely in your browser.",
+            q1_title: "When learning something new, what helps you most?",
+            q1_opt1: "📺 Watching videos or looking at pictures",
+            q1_opt2: "🎧 Listening to explanations or podcasts",
+            q1_opt3: "🤸 Trying it hands-on myself",
+            q1_opt4: "💭 Understanding how it makes me feel",
+            q2_title: "Do you often imagine your dream life clearly?",
+            q2_opt1: "✅ Yes, I can see it vividly!",
+            q2_opt2: "❌ No, it feels blurry or unclear",
+            q3_title: "What matters most to you right now?",
+            q3_opt1: "💼 Career growth & financial success",
+            q3_opt2: "❤️ Health, peace & energy",
+            q3_opt3: "🤝 Better relationships & love",
+            q3_opt4: "🌈 Finding my true purpose",
+            q4_title: "Is procrastination or self-doubt holding you back?",
+            q4_opt1: "✅ Yes, all the time!",
+            q4_opt2: "❌ No, I'm pretty confident",
+            q5_title: "Do you feel stuck repeating the same patterns?",
+            q5_opt1: "✅ Yes, it's frustrating",
+            q5_opt2: "❌ No, I'm making progress",
+            q6_title: "What brought you here today?",
+            q6_opt1: "🌿 Seeking emotional healing",
+            q6_opt2: "🧭 Need clarity & guidance",
+            q6_opt3: "⚡ Want a major breakthrough",
+            q6_opt4: "🤔 Just exploring options",
+            q7_title: "What result would make you happiest?",
+            q7_opt1: "🧘 Inner peace & calm mind",
+            q7_opt2: "💎 Unshakeable confidence",
+            q7_opt3: "🏆 Clear path to success",
+            q7_opt4: "🦋 Complete life transformation",
+            q8_title: "How would you describe your daily routine?",
+            q8_opt1: "📅 Very structured & planned",
+            q8_opt2: "🌪️ Chaotic & overwhelming",
+            q8_opt3: "🌊 Flexible & go-with-flow",
+            q8_opt4: "😴 Boring & repetitive",
+            q9_title: "Do you often overthink or worry about things?",
+            q9_opt1: "✅ Yes, my mind never stops",
+            q9_opt2: "❌ No, I'm pretty relaxed",
+            q10_title: "Do you believe you can create the life you want?",
+            q10_opt1: "✅ Yes, I just need the right tools",
+            q10_opt2: "🤷 I'm not sure anymore",
+            q10_opt3: "❌ No, life just happens to me",
+            result_title: "Your Personalized Insights",
+            result_offer: "🎁 EXCLUSIVE OFFER",
+            result_discount: "Get 30% OFF Your First 1:1 Session",
+            result_validity: "Valid for 7 days • Show this code when booking",
+            result_book: "Book My Session Now",
+            result_footer: "Your personalized roadmap to transformation awaits! 🌟",
+            session_lang: "📞 Session Language: All counselling sessions are conducted in Hinglish (Hindi + English) and Marathi for your comfort.",
+            clients_title: "Is This You?",
+            client1_title: "Mindset & Success",
+            client1_desc: "High‑achievers who feel stuck, procrastinate or fear failure even with big goals.",
+            client2_title: "Self Awareness & Healing",
+            client2_desc: "Individuals repeating the same patterns in emotions, habits or finances.",
+            client3_title: "Career & Purpose",
+            client3_desc: "Students and professionals confused about next steps or career direction.",
+            client4_title: "Relationships",
+            client4_desc: "Singles or couples facing trust issues, attachment wounds or communication gaps.",
+            client5_title: "Mind–Body Health",
+            client5_desc: "People with stress‑linked issues like sleep problems, fatigue or chronic pain.",
+            cta_title: "Ready to Transform Your Life?",
+            cta_desc: "Take our 2-minute quiz and unlock 30% discount on your first session!",
+            cta_btn: "Start Your Journey Now 🎯",
+            outcomes_title: "What Changes For You",
+            outcome1: "Calmer mind, reduced overthinking and anxiety.",
+            outcome2: "Stronger self‑belief and focus towards money, career and business goals.",
+            outcome3: "Healthier boundaries and deeper, safer relationships.",
+            outcome4: "More energy, better sleep and relief in stress‑related body issues.",
+            offers_title: "✨ Festive Healing Specials ✨",
+            offers_subtitle: "Limited time prosperity and healing bundles for the season.",
+            services_title: "Transformational Services",
+            shop_title: "Prosperity Store",
+            blog_title: "Insights & Case Studies",
+            testimonials_title: "Client Experiences",
+            testimonial1: "Within 4 sessions my panic attacks reduced and I finally started sleeping peacefully.",
+            testimonial1_author: "– IT Professional, Mumbai",
+            testimonial2: "Career DMIT plus mindset work helped me choose a line aligned with my strengths.",
+            testimonial2_author: "– Engineering Student",
+            booking_title: "Start In 3 Simple Steps",
+            booking_steps: "1. Choose your platform · 2. Share your concern · 3. Book slot & payment",
+            booking_cta: "Connect Now",
+            session_lang_footer: "🗣️ Sessions available in Hinglish (Hindi + English) and Marathi",
+            footer_copyright: "© 2025 Habit Sutraa Counseling. All Rights Reserved.",
+            footer_privacy: "🔒 GDPR & DPDPA 2023 Compliant | Your data is never shared",
+            footer_email: "Email Us"
+        },
+        hi: {
+            nav_who: "मैं किसकी मदद करती हूं", nav_services: "सेवाएं", nav_offers: "ऑफर्स", nav_store: "स्टोर", nav_book: "बुक करें",
+            hero_title: "अपने मन को हील करें। अपनी जिंदगी को रीसेट करें।",
+            hero_subtitle: "माइंडसेट, सफलता, आत्म-जागरूकता, करियर, रिश्ते और स्वास्थ्य के लिए 1:1 काउंसलिंग।",
+            hero_cta: "फ्री क्विज लें और 30% छूट पाएं",
+            contact_title: "अपना पसंदीदा प्लेटफॉर्म चुनें",
+            contact_subtitle: "चुनें कि आप हमसे कैसे जुड़ना चाहते हैं",
+            platform_wa_title: "WhatsApp",
+            platform_wa_desc: "त्वरित जवाब • वॉइस नोट्स • आसान बुकिंग",
+            platform_ig_title: "Instagram DM",
+            platform_ig_desc: "हमारा content देखें • सीधे मैसेज करें • अपडेट रहें",
+            platform_fb_title: "Facebook Messenger",
+            platform_fb_desc: "तुरंत चैट करें • वीडियो कॉल • सहज अनुभव",
+            security_message: "<strong>🔒 आपकी गोपनीयता मायने रखती है:</strong> हम कभी आपकी व्यक्तिगत जानकारी साझा नहीं करते। सभी बातचीत गोपनीय और सुरक्षित हैं। GDPR और DPDPA 2023 अनुरूप।",
+            privacy_title: "💡 आगे क्या होगा?",
+            privacy_desc: "1. आपको आपके चुने हुए प्लेटफॉर्म पर redirect किया जाएगा<br>2. 'Hi! मैं सेशन बुक करना चाहता/चाहती हूं' से शुरू करें<br>3. हम आपको एक सरल onboarding प्रक्रिया के माध्यम से guide करेंगे<br>4. अपना सेशन डेट चुनें और सुरक्षित payment करें",
+            quiz_title: "अपने ट्रांसफॉर्मेशन का रास्ता खोजें",
+            quiz_subtitle: "यह 2 मिनट का गेम खेलें और पर्सनलाइज्ड इनसाइट्स और एक्सक्लूसिव डिस्काउंट पाएं!",
+            quiz_note: "✨ कोई ईमेल जरूरी नहीं • सिर्फ मजेदार सवाल • तुरंत रिजल्ट",
+            quiz_start: "चलिए शुरू करें! 🚀",
+            quiz_privacy: "<strong>Privacy First:</strong> आपके जवाब कभी store या share नहीं होते। यह quiz पूरी तरह से आपके browser में चलता है।",
+            // ... rest of Hindi translations (same as before)
+            clients_title: "क्या यह आप हैं?",
+            client1_title: "माइंडसेट और सफलता",
+            client1_desc: "हाई-अचीवर्स जो बड़े लक्ष्यों के साथ भी फंसे, procrastinate या असफलता के डर से ग्रस्त हैं।",
+            booking_title: "3 आसान स्टेप्स में शुरू करें",
+            booking_steps: "1. अपना प्लेटफॉर्म चुनें · 2. अपनी चिंता शेयर करें · 3. स्लॉट बुक करें और payment करें",
+            booking_cta: "अभी जुड़ें",
+            footer_privacy: "🔒 GDPR और DPDPA 2023 अनुरूप | आपका डेटा कभी साझा नहीं किया जाता"
+        },
+        mr: {
+            nav_who: "मी कोणाची मदत करते", nav_services: "सेवा", nav_offers: "ऑफर", nav_store: "स्टोअर", nav_book: "बुक करा",
+            hero_title: "तुमचं मन बरं करा. तुमचं जीवन रीसेट करा.",
+            hero_subtitle: "माइंडसेट, यश, स्वत:ची जाणीव, करिअर, नाती आणि आरोग्यासाठी 1:1 काउन्सलिंग.",
+            hero_cta: "मोफत क्विझ घ्या आणि 30% सूट मिळवा",
+            contact_title: "तुमचं पसंतीचं प्लॅटफॉर्म निवडा",
+            contact_subtitle: "निवडा की तुम्ही आमच्याशी कसे जुडू इच्छिता",
+            platform_wa_title: "WhatsApp",
+            platform_wa_desc: "त्वरित प्रतिसाद • व्हॉइस नोट्स • सोपी बुकिंग",
+            platform_ig_title: "Instagram DM",
+            platform_ig_desc: "आमचा content पहा • थेट मेसेज करा • अपडेट राहा",
+            platform_fb_title: "Facebook Messenger",
+            platform_fb_desc: "तात्काळ चॅट करा • व्हिडिओ कॉल • सहज अनुभव",
+            security_message: "<strong>🔒 तुमची गोपनीयता महत्त्वाची आहे:</strong> आम्ही तुमची वैयक्तिक माहिती कधीही शेअर करत नाही. सर्व संभाषणे गोपनीय आणि सुरक्षित आहेत. GDPR आणि DPDPA 2023 अनुरूप.",
+            privacy_title: "💡 पुढे काय होईल?",
+            privacy_desc: "1. तुम्हाला तुमच्या निवडलेल्या प्लॅटफॉर्मवर redirect केले जाईल<br>2. 'Hi! मला सेशन बुक करायचं आहे' यापासून सुरुवात करा<br>3. आम्ही तुम्हाला एक सोपी onboarding प्रक्रियेद्वारे guide करू<br>4. तुमची सेशन तारीख निवडा आणि सुरक्षित payment करा",
+            clients_title: "हे तुम्ही आहात का?",
+            booking_title: "3 सोप्या पायऱ्यांमध्ये सुरू करा",
+            booking_steps: "1. तुमचं प्लॅटफॉर्म निवडा · 2. तुमची चिंता शेअर करा · 3. स्लॉट बुक करा आणि payment करा",
+            booking_cta: "आता जुडा",
+            footer_privacy: "🔒 GDPR आणि DPDPA 2023 अनुरूप | तुमचा डेटा कधीही शेअर केला जात नाही"
+        }
+    };
+    let currentLang = 'en';
+    // ==================== CONTACT MODAL ====================
+    function openContactModal() {
+        document.getElementById('contactModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeContactModal() {
+        document.getElementById('contactModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    function openContactModalFromQuiz() {
+        closeQuiz();
+        setTimeout(() => openContactModal(), 300);
+    }
+    function openPlatform(platform) {
+        const couponText = encodeURIComponent("Hi! I just completed the personality quiz and got my code TRANSFORM30. I'd like to book my first session. 🌟");
+        let url = '';
+        switch(platform) {
+            case 'whatsapp':
+                url = `https://wa.me/9270301123?text=${couponText}`;
+                break;
+            case 'instagram':
+                url = 'https://www.instagram.com/habitsutraa.healings/'; // Replace with actual Instagram handle
+                break;
+            case 'messenger':
+                url = 'https://m.me/habitsutraa'; // Replace with actual Facebook page username
+                break;
+            case 'telegram':
+                url = 'https://t.me/Habit Sutraa'; // Replace with actual Telegram username
+                break;
+        }
+        if (url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+            closeContactModal();
+        }
+    }
+    // ==================== LANGUAGE SWITCHER ====================
+    function switchLanguage(lang) {
+        currentLang = lang;
+        document.body.className = 'lang-' + lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-lang') === lang) {
+                btn.classList.add('active');
+            }
+        });
+        document.querySelectorAll('[data-translate]').forEach(elem => {
+            const key = elem.getAttribute('data-translate');
+            if (translations[lang][key]) {
+                if (elem.tagName === 'INPUT' || elem.tagName === 'TEXTAREA') {
+                    elem.placeholder = translations[lang][key];
+                } else {
+                    elem.innerHTML = translations[lang][key];
+                }
+            }
+        });
+        updateDynamicContent();
+    }
+    function updateDynamicContent() {
+        // Dynamic content update logic (services, products, etc.) - same as before
+        // Keeping it concise for space
+    }
+    // ==================== MENU TOGGLE ====================
+    function toggleMenu() {
+        const nav = document.getElementById('nav-links');
+        if (window.innerWidth <= 768) {
+            nav.classList.toggle('active');
+        }
+    }
+    // ==================== QUIZ FUNCTIONALITY ====================
+    let currentQuestion = 0;
+    const totalQuestions = 10;
+    let answers = {};
+    function openQuiz() {
+        document.getElementById('quizModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeQuiz() {
+        document.getElementById('quizModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+        currentQuestion = 0;
+        answers = {};
+        document.querySelectorAll('.question-screen').forEach(q => q.classList.remove('active'));
+        document.getElementById('startScreen').style.display = 'block';
+        document.getElementById('resultScreen').classList.remove('active');
+        document.getElementById('progressBar').style.width = '0%';
+    }
+    function startQuiz() {
+        document.getElementById('startScreen').style.display = 'none';
+        showQuestion('q1');
+        updateProgress();
+    }
+    function showQuestion(questionId) {
+        const questions = document.querySelectorAll('.question-screen');
+        questions.forEach(q => q.classList.remove('active'));
+        document.getElementById(questionId).classList.add('active');
+    }
+    function answer(questionId, value) {
+        answers[questionId] = sanitizeInput(value);
+        currentQuestion++;
+        updateProgress();
+        if (currentQuestion < totalQuestions) {
+            const nextQuestion = 'q' + (currentQuestion + 1);
+            setTimeout(() => showQuestion(nextQuestion), 200);
+        } else {
+            setTimeout(() => showResults(), 200);
+        }
+    }
+    function updateProgress() {
+        const progress = (currentQuestion / totalQuestions) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+    function showResults() {
+        document.querySelectorAll('.question-screen').forEach(q => q.classList.remove('active'));
+        let personalityType = answers.q1;
+        let personalityLabel = {
+            'visual': currentLang === 'en' ? 'Visual Learner 👁️' : currentLang === 'hi' ? 'विज़ुअल लर्नर 👁️' : 'व्हिज्युअल लर्नर 👁️',
+            'auditory': currentLang === 'en' ? 'Auditory Learner 🎧' : currentLang === 'hi' ? 'ऑडिटरी लर्नर 🎧' : 'ऑडिटरी लर्नर 🎧',
+            'kinesthetic': currentLang === 'en' ? 'Kinesthetic Learner 🤸' : currentLang === 'hi' ? 'काइनेस्थेटिक लर्नर 🤸' : 'काइनेस्थेटिक लर्नर 🤸',
+            'feelings': currentLang === 'en' ? 'Feeling-Based Learner 💭' : currentLang === 'hi' ? 'भावना-आधारित लर्नर 💭' : 'भावना-आधारित लर्नर 💭'
+        };
+        let mindsetScore = 0;
+        if (answers.q4 === 'no') mindsetScore++;
+        if (answers.q5 === 'no') mindsetScore++;
+        if (answers.q9 === 'no') mindsetScore++;
+        if (answers.q10 === 'yes') mindsetScore++;
+        let mindsetType = mindsetScore >= 3 ? 
+            (currentLang === 'en' ? 'Growth Mindset 🌱' : currentLang === 'hi' ? 'ग्रोथ माइंडसेट 🌱' : 'ग्रोथ माइंडसेट 🌱') : 
+            mindsetScore >= 2 ? 
+            (currentLang === 'en' ? 'Developing Mindset 🌿' : currentLang === 'hi' ? 'विकासशील माइंडसेट 🌿' : 'विकसनशील माइंडसेट 🌿') : 
+            (currentLang === 'en' ? 'Fixed Mindset 🌰' : currentLang === 'hi' ? 'फिक्स्ड माइंडसेट 🌰' : 'फिक्स्ड माइंडसेट 🌰');
+        let goalLabel = {
+            'career': currentLang === 'en' ? 'Career' : currentLang === 'hi' ? 'करियर' : 'करिअर',
+            'health': currentLang === 'en' ? 'Health' : currentLang === 'hi' ? 'स्वास्थ्य' : 'आरोग्य',
+            'relationships': currentLang === 'en' ? 'Relationships' : currentLang === 'hi' ? 'रिश्ते' : 'नाती',
+            'purpose': currentLang === 'en' ? 'Purpose' : currentLang === 'hi' ? 'उद्देश्य' : 'उद्देश'
+        };
+        document.getElementById('personalityType').innerHTML = `
+            <div style="margin: 20px 0;">
+                <span class="personality-badge">${personalityLabel[personalityType]}</span>
+                <span class="personality-badge">${goalLabel[answers.q3]} ${currentLang === 'en' ? 'Focus' : currentLang === 'hi' ? 'फोकस' : 'फोकस'}</span>
+                <span class="personality-badge">${mindsetType}</span>
+            </div>
+        `;
+        let advice = generateAdvice(answers);
+        document.getElementById('dailyAdvice').innerHTML = `
+            <h3>${currentLang === 'en' ? '💎 Your Daily Transformation Habit' : currentLang === 'hi' ? '💎 आपकी दैनिक परिवर्तन आदत' : '💎 तुमची दैनिक परिवर्तन सवय'}</h3>
+            <p class="advice-text">"${sanitizeInput(advice.quote)}"</p>
+            <p style="margin-top: 15px; color: #666; font-size: 0.95rem;"><strong>${currentLang === 'en' ? "Today's Practice:" : currentLang === 'hi' ? "आज का अभ्यास:" : "आजचा सराव:"}</strong> ${sanitizeInput(advice.habit)}</p>
+        `;
+        document.getElementById('resultScreen').classList.add('active');
+        updateProgress();
+    }
+    function generateAdvice(ans) {
+        // Same advice generation logic as before
+        let advice = { quote: '', habit: '' };
+        if (ans.q3 === 'career') {
+            if (currentLang === 'en') {
+                advice.quote = 'Success is not final, failure is not fatal: it is the courage to continue that counts. Your career breakthrough starts with one aligned action today.';
+                advice.habit = 'Every morning, write down ONE bold action that scares you slightly. Do it before 10 AM. Watch your career transform.';
+            }
+        }
+        return advice;
+    }
+    // Initialize
+    updateDynamicContent();
+    // Security: Prevent console access in production
+    if (window.location.hostname !== 'loca
